@@ -721,6 +721,58 @@
       </p>
     </footer>
   
+  <!-- MODAL KONFIRMASI SEBELUM KIRIM DATA PELANGGARAN KE SERVER -->
+  <div id="confirmSubmitModal" onclick="closeConfirmSubmitModal()" class="hidden fixed inset-0 z-50 bg-zinc-900/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-surface-container-low rounded-2xl max-w-md w-full p-5 space-y-4 border border-outline-variant shadow-2xl">
+      <div class="flex items-start gap-3 pb-3 border-b border-outline-variant/60">
+        <div class="w-10 h-10 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="font-display text-sm sm:text-base font-bold text-on-surface">Konfirmasi Kirim Data</h3>
+          <p class="text-xs text-on-surface-variant mt-0.5 leading-relaxed">
+            Apakah Anda yakin ingin mengirim catatan pelanggaran berikut ke server database?
+          </p>
+        </div>
+        <button type="button" onclick="closeConfirmSubmitModal()" class="text-on-surface-variant hover:text-on-surface text-sm font-bold px-1.5 py-0.5">✕</button>
+      </div>
+
+      <div class="bg-surface-container border border-outline-variant rounded-xl p-3.5 space-y-2.5 text-xs">
+        <div class="flex items-start justify-between gap-3">
+          <span class="text-on-surface-variant font-medium shrink-0">Nama Siswa</span>
+          <span id="confSubmitSiswa" class="font-bold text-on-surface text-right">-</span>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-outline-variant/60">
+          <span class="text-on-surface-variant font-medium shrink-0">Kelas</span>
+          <span id="confSubmitKelas" class="font-mono font-bold text-primary">-</span>
+        </div>
+        <div class="flex items-start justify-between gap-3 pt-2 border-t border-outline-variant/60">
+          <span class="text-on-surface-variant font-medium shrink-0">Kategori</span>
+          <span id="confSubmitKategori" class="font-semibold text-on-surface text-right">-</span>
+        </div>
+        <div class="flex items-start justify-between gap-3 pt-2 border-t border-outline-variant/60">
+          <span class="text-on-surface-variant font-medium shrink-0">Jenis Pelanggaran</span>
+          <span id="confSubmitJenis" class="font-medium text-on-surface text-right">-</span>
+        </div>
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-outline-variant/60">
+          <span class="text-on-surface-variant font-medium shrink-0">Poin</span>
+          <span id="confSubmitPoin" class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-tertiary font-mono font-bold">+0 Poin</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 pt-1">
+        <button type="button" onclick="closeConfirmSubmitModal()" class="flex-1 py-2.5 px-3 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-bold transition active:scale-95">
+          Tidak, Kembali
+        </button>
+        <button type="button" id="btnConfirmSendServer" onclick="confirmAndSendPelanggaran()" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-primary-container via-primary to-secondary text-on-primary text-xs font-bold shadow-sm hover:shadow-md transition active:scale-95">
+          Ya, Yakin &amp; Kirim
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL KONFIRMASI UNIVERSAL (PENGGANTI window.confirm AGAR ANTI-FREEZE DI ANDROID) -->
   <div id="customConfirmModal" onclick="closeCustomConfirmModal()" class="hidden fixed inset-0 z-50 bg-zinc-900/45 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-surface-container-low rounded-2xl max-w-sm w-full p-5 space-y-4 border border-outline-variant shadow-2xl">
@@ -2130,13 +2182,15 @@
       }
     }
 
-    document.getElementById("formPelanggaran").addEventListener("submit", async (e) => {
+    let pendingSubmitPayload = null;
+
+    document.getElementById("formPelanggaran").addEventListener("submit", (e) => {
       e.preventDefault();
 
       const selJenis = document.getElementById("inputJenis");
       const poinVal = selJenis.options[selJenis.selectedIndex]?.getAttribute("data-poin") || 0;
 
-      const payload = {
+      pendingSubmitPayload = {
         tanggal: document.getElementById("inputTanggal").value,
         guru: document.getElementById("inputGuru").value,
         kelas: document.getElementById("inputKelas").value,
@@ -2146,6 +2200,25 @@
         poin: Number(poinVal),
         fotoBase64: compressedBase64
       };
+
+      document.getElementById("confSubmitSiswa").textContent = pendingSubmitPayload.siswa || "-";
+      document.getElementById("confSubmitKelas").textContent = pendingSubmitPayload.kelas || "-";
+      document.getElementById("confSubmitKategori").textContent = pendingSubmitPayload.kategori || "-";
+      document.getElementById("confSubmitJenis").textContent = pendingSubmitPayload.jenis || "-";
+      document.getElementById("confSubmitPoin").textContent = `+${pendingSubmitPayload.poin} Poin`;
+
+      document.getElementById("confirmSubmitModal").classList.remove("hidden");
+    });
+
+    function closeConfirmSubmitModal() {
+      pendingSubmitPayload = null;
+      document.getElementById("confirmSubmitModal").classList.add("hidden");
+    }
+
+    async function confirmAndSendPelanggaran() {
+      if (!pendingSubmitPayload) return;
+      const payload = pendingSubmitPayload;
+      closeConfirmSubmitModal();
 
       if (payload.guru) {
         localStorage.setItem("capps_last_guru", payload.guru);
@@ -2210,7 +2283,7 @@
           </svg>
           <span>SIMPAN CATATAN PELANGGARAN</span>`;
       }
-    });
+    }
 
     function normalizeDateISO(rawDate) {
       if (!rawDate) return "";
