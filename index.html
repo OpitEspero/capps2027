@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html class="dark" lang="id">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0c0e13" />
+  <meta name="theme-color" content="#f4f4f5" />
   <title>CaPPS — Catatan Poin Pelanggaran Siswa</title>
   <link rel="icon" type="image/png" href="capps_logo.png" />
 
@@ -35,59 +35,60 @@
             "body-md": ['"Plus Jakarta Sans"', 'sans-serif']
           },
           colors: {
-            "surface-tint": "#89ceff",
-            "secondary-container": "#3131c0",
-            "on-surface-variant": "#bec8d2",
-            "surface-container-highest": "#33353b",
-            "primary": "#89ceff",
-            "on-tertiary-fixed-variant": "#92002a",
-            "on-primary-fixed-variant": "#004c6e",
+            "surface-tint": "#38bdf8",
+            "secondary-container": "#e0e7ff",
+            "on-surface-variant": "#52525b",
+            "surface-container-highest": "#e4e4e7",
+            "primary": "#0284c7",
+            "on-tertiary-fixed-variant": "#9f1239",
+            "on-primary-fixed-variant": "#0369a1",
             "primary-container": "#0ea5e9",
-            "on-primary": "#00344d",
-            "surface": "#111319",
-            "tertiary-container": "#ff697b",
-            "secondary-fixed": "#e1e0ff",
-            "on-error": "#690005",
-            "surface-container-high": "#282a30",
-            "primary-fixed": "#c9e6ff",
-            "on-tertiary-container": "#6c001d",
-            "on-secondary-fixed-variant": "#2f2ebe",
-            "primary-fixed-dim": "#89ceff",
-            "inverse-on-surface": "#2e3036",
-            "surface-container-low": "#191c21",
-            "tertiary": "#ffb2b7",
-            "on-secondary-container": "#b0b2ff",
-            "on-background": "#e2e2ea",
-            "surface-bright": "#37393f",
-            "surface-variant": "#33353b",
-            "secondary": "#c0c1ff",
-            "on-error-container": "#ffdad6",
-            "surface-container": "#1d2025",
-            "surface-dim": "#111319",
-            "on-tertiary": "#67001b",
-            "on-primary-fixed": "#001e2f",
-            "error": "#ffb4ab",
-            "on-surface": "#e2e2ea",
-            "inverse-surface": "#e2e2ea",
-            "tertiary-fixed": "#ffdadb",
-            "surface-container-lowest": "#0c0e13",
-            "on-primary-container": "#003751",
-            "on-secondary": "#1000a9",
-            "on-tertiary-fixed": "#40000d",
-            "outline-variant": "#3e4850",
-            "on-secondary-fixed": "#07006c",
-            "tertiary-fixed-dim": "#ffb2b7",
-            "outline": "#88929b",
-            "secondary-fixed-dim": "#c0c1ff",
-            "background": "#111319",
-            "inverse-primary": "#006591",
-            "error-container": "#93000a"
+            "on-primary": "#ffffff",
+            "surface": "#f4f4f5",
+            "tertiary-container": "#e11d48",
+            "secondary-fixed": "#e0e7ff",
+            "on-error": "#ffffff",
+            "surface-container-high": "#e4e4e7",
+            "primary-fixed": "#e0f2fe",
+            "on-tertiary-container": "#ffffff",
+            "on-secondary-fixed-variant": "#4338ca",
+            "primary-fixed-dim": "#bae6fd",
+            "inverse-on-surface": "#f4f4f5",
+            "surface-container-low": "#ffffff",
+            "tertiary": "#be123c",
+            "on-secondary-container": "#3730a3",
+            "on-background": "#18181b",
+            "surface-bright": "#ffffff",
+            "surface-variant": "#e4e4e7",
+            "secondary": "#4f46e5",
+            "on-error-container": "#991b1b",
+            "surface-container": "#f8fafc",
+            "surface-dim": "#e4e4e7",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#0c4a6e",
+            "error": "#dc2626",
+            "on-surface": "#18181b",
+            "inverse-surface": "#18181b",
+            "tertiary-fixed": "#ffe4e6",
+            "surface-container-lowest": "#f8fafc",
+            "on-primary-container": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed": "#881337",
+            "outline-variant": "#e4e4e7",
+            "on-secondary-fixed": "#312e81",
+            "tertiary-fixed-dim": "#fecdd3",
+            "outline": "#71717a",
+            "secondary-fixed-dim": "#c7d2fe",
+            "background": "#f4f4f5",
+            "inverse-primary": "#38bdf8",
+            "error-container": "#fee2e2"
           },
           borderRadius: {
-            "DEFAULT": "0.125rem",
-            "lg": "0.25rem",
-            "xl": "0.5rem",
-            "full": "0.75rem"
+            "DEFAULT": "0.375rem",
+            "lg": "0.625rem",
+            "xl": "0.875rem",
+            "2xl": "1.25rem",
+            "full": "9999px"
           },
           spacing: {
             "space-xs": "0.25rem",
@@ -119,8 +120,8 @@
         padding: 0;
       }
       body {
-        background-color: #111319;
-        color: #e2e2ea;
+        background-color: #f4f4f5;
+        color: #18181b;
         font-family: "Plus Jakarta Sans", sans-serif;
         -webkit-tap-highlight-color: transparent;
         overscroll-behavior: none;
@@ -132,43 +133,39 @@
       main > :last-child { margin-bottom: 0 !important; }
     }
     .academic-card {
-      background: #191c21;
-      border: 1px solid #3e4850;
-      box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.55), 0 4px 10px -2px rgba(0, 0, 0, 0.35);
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 4px 16px -4px rgba(0, 0, 0, 0.04);
     }
     .header-glass {
-      background: rgba(12, 14, 19, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid #3e4850;
-      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid #e4e4e7;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
     }
     .nav-glass {
-      background: rgba(12, 14, 19, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid #3e4850;
-      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.65);
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid #e4e4e7;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.04);
     }
     .input-academic {
-      background-color: #0c0e13;
-      border: 1.5px solid #3e4850;
-      color: #e2e2ea;
-      transition: all 0.2s ease;
+      background-color: #f8fafc;
+      border: 1.5px solid #e4e4e7;
+      color: #18181b;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
     .input-academic:focus {
       outline: none;
-      background-color: #0c0e13;
-      border-color: #89ceff;
-      box-shadow: 0 0 0 3px rgba(137, 206, 255, 0.22);
+      background-color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
     }
     .input-academic:disabled {
-      background-color: #191c21;
-      color: #88929b;
+      background-color: #f4f4f5;
+      color: #71717a;
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #111319; }
-    ::-webkit-scrollbar-thumb { background: #33353b; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: #f4f4f5; }
+    ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 9999px; }
   </style>
 </head>
 <body class="min-h-screen antialiased font-sans bg-surface text-on-surface selection:bg-primary selection:text-on-primary">
@@ -376,7 +373,7 @@
           </div>
 
           <div class="pt-2">
-            <button type="submit" id="btnSubmit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-primary-container via-primary to-secondary text-on-primary font-bold text-sm tracking-wide shadow-[0_0_24px_rgba(14,165,233,0.4)] hover:shadow-[0_0_32px_rgba(14,165,233,0.6)] transition active:scale-[0.98] flex items-center justify-center gap-2">
+            <button type="submit" id="btnSubmit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-primary-container via-primary to-secondary text-on-primary font-bold text-sm tracking-wide shadow-sm hover:shadow-md transition active:scale-[0.98] flex items-center justify-center gap-2">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
               </svg>
@@ -608,7 +605,7 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="syncMasterToCloud()" id="btnSyncMasterCloud" class="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-primary-container via-primary to-secondary text-on-primary text-xs font-bold shadow-[0_0_16px_rgba(14,165,233,0.35)] transition active:scale-95">
+            <button onclick="syncMasterToCloud()" id="btnSyncMasterCloud" class="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-primary-container via-primary to-secondary text-on-primary text-xs font-bold shadow-sm transition active:scale-95">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
               </svg>
@@ -658,13 +655,13 @@
 
   <!-- Footer Hak Cipta (Muncul di setiap tab halaman) -->
     <footer class="px-4 pt-2 pb-6 text-center relative z-20">
-      <p class="text-[10px] font-medium text-slate-400">
+      <p class="text-[10px] font-medium text-zinc-500">
         Copyright &copy; 2027.opit_espero.All Rights Reserved
       </p>
     </footer>
   
   <!-- MODAL KONFIRMASI UNIVERSAL (PENGGANTI window.confirm AGAR ANTI-FREEZE DI ANDROID) -->
-  <div id="customConfirmModal" onclick="closeCustomConfirmModal()" class="hidden fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="customConfirmModal" onclick="closeCustomConfirmModal()" class="hidden fixed inset-0 z-50 bg-zinc-900/45 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-surface-container-low rounded-2xl max-w-sm w-full p-5 space-y-4 border border-outline-variant shadow-2xl">
       <div class="flex items-start gap-3">
         <div class="w-9 h-9 rounded-xl bg-tertiary-container/20 border border-tertiary-container/40 flex items-center justify-center text-tertiary-container shrink-0 mt-0.5">
@@ -689,7 +686,7 @@
   </div>
 
   <!-- MODAL PREVIEW FOTO BUKTI -->
-  <div id="photoModal" onclick="closePhotoModal()" class="hidden fixed inset-0 z-50 bg-surface-container-lowest/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="photoModal" onclick="closePhotoModal()" class="hidden fixed inset-0 z-50 bg-zinc-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-surface-container-low rounded-2xl max-w-lg w-full p-4 space-y-3 shadow-2xl border border-outline-variant">
       <div class="flex items-center justify-between">
         <h4 id="modalPhotoTitle" class="text-xs font-mono font-bold text-primary">Bukti Foto</h4>
@@ -705,7 +702,7 @@
   </div>
 
   <!-- MODAL KONFIRMASI DATA TERKIRIM KE SPREADSHEET -->
-  <div id="successModal" onclick="closeSuccessModal()" class="hidden fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="successModal" onclick="closeSuccessModal()" class="hidden fixed inset-0 z-50 bg-zinc-900/45 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-surface-container-low rounded-2xl max-w-sm w-full p-6 text-center space-y-4 border border-primary/40 shadow-2xl">
       <div class="w-16 h-16 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center mx-auto text-primary">
         <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -725,7 +722,7 @@
   </div>
 
   <!-- MODAL EDIT TRANSAKSI PELANGGARAN (LAPORAN) -->
-  <div id="editLaporanModal" onclick="closeEditLaporanModal()" class="hidden fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+  <div id="editLaporanModal" onclick="closeEditLaporanModal()" class="hidden fixed inset-0 z-50 bg-zinc-900/45 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
     <div onclick="event.stopPropagation()" class="bg-surface-container-low rounded-2xl max-w-md w-full p-5 space-y-4 border border-outline-variant shadow-2xl my-auto">
       <div class="flex items-center justify-between pb-2 border-b border-outline-variant/60">
         <div>
@@ -810,7 +807,7 @@
   </div>
 
   <!-- MODAL TAMBAH / EDIT ITEM DATA MASTER -->
-  <div id="masterFormModal" onclick="closeMasterFormModal()" class="hidden fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="masterFormModal" onclick="closeMasterFormModal()" class="hidden fixed inset-0 z-50 bg-zinc-900/45 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-surface-container-low rounded-2xl max-w-md w-full p-5 space-y-4 border border-outline-variant shadow-2xl">
       <div class="flex items-center justify-between pb-2 border-b border-outline-variant/60">
         <h3 id="masterFormTitle" class="font-display text-sm font-bold text-on-surface">Edit Data Master</h3>
@@ -834,7 +831,7 @@
   </div>
 
   <!-- MODAL LOGIN ADMIN -->
-  <div id="adminLoginModal" onclick="closeAdminLoginModal()" class="hidden fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="adminLoginModal" onclick="closeAdminLoginModal()" class="hidden fixed inset-0 z-50 bg-zinc-900/45 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-surface-container-low rounded-2xl max-w-sm w-full p-5 space-y-4 border border-outline-variant shadow-2xl">
       <div class="flex items-center justify-between pb-2 border-b border-outline-variant/60">
         <div class="flex items-center gap-2.5">
@@ -889,7 +886,7 @@
   <!-- BOTTOM NAVIGATION BAR -->
   <nav class="fixed bottom-0 inset-x-0 z-40 pb-safe nav-glass px-3 py-2">
     <div id="bottomNavGrid" class="max-w-lg mx-auto grid grid-cols-2 gap-2">
-      <button onclick="switchTab('input')" id="navInput" class="flex flex-col items-center justify-center py-2 rounded-xl bg-primary/15 text-primary border border-primary/30 shadow-[0_0_16px_rgba(14,165,233,0.3)] font-bold transition">
+      <button onclick="switchTab('input')" id="navInput" class="flex flex-col items-center justify-center py-2 rounded-xl bg-primary/15 text-primary border border-primary/30 shadow-sm font-bold transition">
         <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
         </svg>
@@ -1151,7 +1148,7 @@
         master: document.getElementById("navMaster")
       };
 
-      const activeClass = "flex flex-col items-center justify-center py-2 rounded-xl bg-primary/15 text-primary border border-primary/30 shadow-[0_0_16px_rgba(14,165,233,0.3)] font-bold transition";
+      const activeClass = "flex flex-col items-center justify-center py-2 rounded-xl bg-primary/15 text-primary border border-primary/30 shadow-sm font-bold transition";
       const inactiveClass = "flex flex-col items-center justify-center py-2 rounded-xl bg-surface-container-high text-on-surface-variant hover:text-on-surface transition";
 
       Object.keys(pages).forEach(key => {
@@ -2577,21 +2574,21 @@
           count: katCounts["Kelakuan"] || 0,
           dotClass: "bg-tertiary-container",
           textClass: "text-tertiary-container",
-          barClass: "bg-tertiary-container shadow-[0_0_10px_rgba(255,105,123,0.8)]"
+          barClass: "bg-tertiary-container "
         },
         {
           label: "Kerajinan & Pembiasaan",
           count: katCounts["Kerajinan & Pembiasaan"] || 0,
           dotClass: "bg-primary",
           textClass: "text-primary",
-          barClass: "bg-primary shadow-[0_0_10px_rgba(137,206,255,0.8)]"
+          barClass: "bg-primary "
         },
         {
           label: "Kerapian",
           count: katCounts["Kerapian"] || 0,
           dotClass: "bg-secondary",
           textClass: "text-secondary",
-          barClass: "bg-secondary shadow-[0_0_10px_rgba(192,193,255,0.8)]"
+          barClass: "bg-secondary "
         }
       ];
 
@@ -2731,7 +2728,7 @@
         const ratio = maxVal > 0 ? item.value / maxVal : 0;
         const heightPx = item.value > 0 ? Math.max(14, Math.round(ratio * 76)) : 6;
         const barStyle = item.isPeak
-          ? "bg-primary-container shadow-[0_0_12px_rgba(14,165,233,0.55)]"
+          ? "bg-primary-container shadow-sm"
           : "bg-surface-container-highest";
         const topCapStyle = item.isPeak ? "bg-primary-fixed" : "bg-surface-tint";
         const valTextStyle = item.isPeak ? "text-primary" : "text-on-surface-variant";
